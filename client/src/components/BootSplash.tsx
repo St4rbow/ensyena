@@ -1,5 +1,8 @@
 /** First screen of the session: the name sets itself, the description follows,
- *  then a hairline rule draws beneath — a measurement on a technical drawing. */
+ *  then a hairline rule draws beneath — a measurement on a technical drawing.
+ *
+ *  Mounted exactly once per load. Remounting would replay the animation, which
+ *  reads as the name being written twice. */
 export default function BootSplash() {
   return (
     <div className="fixed inset-0 grid place-items-center bg-ground px-6">
