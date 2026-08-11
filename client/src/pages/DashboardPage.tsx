@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import SectionCard from '../components/SectionCard'
+import SpreadsheetActions from '../components/SpreadsheetActions'
 import { CategoryBars, SeriesChart } from '../components/charts'
 import { useByCategory, useSeries, useSummary, useTransactions } from '../hooks/useData'
 import { useMoney } from '../hooks/useMoney'
@@ -69,9 +70,13 @@ export default function DashboardPage() {
       <SectionCard
         title="Recent activity"
         action={
-          <Link to="/transactions" className="text-xs font-medium text-primary hover:underline">
-            View all
-          </Link>
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            {/* No filters here, so this exports the whole ledger. */}
+            <SpreadsheetActions emptyLedger={(summary.data?.transactions ?? 0) === 0} />
+            <Link to="/transactions" className="text-xs font-medium text-primary hover:underline">
+              View all
+            </Link>
+          </div>
         }
       >
         {recent.isPending ? (

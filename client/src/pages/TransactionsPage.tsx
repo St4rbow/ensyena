@@ -2,20 +2,9 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import SectionCard from '../components/SectionCard'
 const TransactionModal = lazy(() => import('../components/TransactionModal'))
-const ImportDialog = lazy(() => import('../components/ImportDialog'))
-import {
-  DownloadIcon,
-  PencilIcon,
-  PlusIcon,
-  TrashIcon,
-  UploadIcon,
-} from '../components/icons'
-import {
-  useCategories,
-  useDeleteTransaction,
-  useExportTransactions,
-  useTransactions,
-} from '../hooks/useData'
+import SpreadsheetActions from '../components/SpreadsheetActions'
+import { PencilIcon, PlusIcon, TrashIcon } from '../components/icons'
+import { useCategories, useDeleteTransaction, useTransactions } from '../hooks/useData'
 import { useMoney } from '../hooks/useMoney'
 import { formatDate } from '../lib/format'
 import type { Transaction, TxType } from '../lib/types'
@@ -72,8 +61,6 @@ export default function TransactionsPage() {
 
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<Transaction | null>(null)
-  const [importOpen, setImportOpen] = useState(false)
-  const exportSheet = useExportTransactions()
 
   // Warm the modal chunk once the ledger has painted, so opening it is instant
   // without putting it on the page's critical path.
@@ -177,37 +164,10 @@ export default function TransactionsPage() {
           </button>
         )}
 
-        <div className="ms-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => exportSheet.mutate(activeFilters)}
-            disabled={exportSheet.isPending || total === 0}
-            title={
-              hasFilters
-                ? 'Downloads the transactions these filters show'
-                : 'Downloads every transaction'
-            }
-            className="flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-sm text-soft transition-colors enabled:hover:text-ink disabled:opacity-40"
-          >
-            <DownloadIcon width={15} height={15} />
-            {exportSheet.isPending ? 'Preparing…' : 'Export'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setImportOpen(true)}
-            className="flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-sm text-soft transition-colors hover:text-ink"
-          >
-            <UploadIcon width={15} height={15} />
-            Import
-          </button>
+        <div className="ms-auto">
+          <SpreadsheetActions filters={activeFilters} emptyLedger={total === 0} />
         </div>
       </div>
-
-      {exportSheet.isError && (
-        <p className="text-sm font-medium text-danger">
-          Could not build the file. Try again in a moment.
-        </p>
-      )}
 
       <SectionCard title={`Ledger · ${currency}`}>
         {list.isPending ? (
@@ -310,11 +270,6 @@ export default function TransactionsPage() {
         </Suspense>
       ) : null}
 
-      {importOpen ? (
-        <Suspense fallback={null}>
-          <ImportDialog onClose={() => setImportOpen(false)} />
-        </Suspense>
-      ) : null}
     </div>
   )
 }
