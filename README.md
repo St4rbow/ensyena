@@ -82,10 +82,9 @@ every category and transaction on it. Nothing is kept.
 
 ## Spreadsheets
 
-**Export** downloads an `.xlsx`. On the Transactions page it sends whatever the filters
-are showing, so the file matches the ledger; in the Dashboard's Recent activity card,
-where there are no filters, it sends everything. Dates are dates and amounts are
-numbers, so the file is ready to sort and sum.
+**Export** on the Transactions page downloads an `.xlsx` of whatever the filters are
+showing, so the file matches the ledger. Dates are dates and amounts are numbers, so the
+file is ready to sort and sum.
 
 **Import** reads a file with the same five columns — Date, Type, Category, Note,
 Amount (IDR). The whole file is checked before anything is written: if a row is wrong,

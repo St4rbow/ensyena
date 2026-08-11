@@ -5,8 +5,8 @@ import { DownloadIcon, UploadIcon } from './icons'
 const ImportDialog = lazy(() => import('./ImportDialog'))
 
 interface SpreadsheetActionsProps {
-  /** Omit to export everything; pass the ledger's filters to match the screen. */
-  filters?: Omit<TxFilters, 'page' | 'limit'>
+  /** The ledger's filters, so a download matches what is on screen. */
+  filters: Omit<TxFilters, 'page' | 'limit'>
   /** Nothing to download yet. */
   emptyLedger?: boolean
 }
@@ -18,14 +18,14 @@ export default function SpreadsheetActions({ filters, emptyLedger }: Spreadsheet
   const exportSheet = useExportTransactions()
   const [importOpen, setImportOpen] = useState(false)
 
-  const filtered = filters !== undefined && Object.values(filters).some(Boolean)
+  const filtered = Object.values(filters).some(Boolean)
 
   return (
     <>
       <div className="flex items-center gap-2">
         <button
           type="button"
-          onClick={() => exportSheet.mutate(filters ?? {})}
+          onClick={() => exportSheet.mutate(filters)}
           disabled={exportSheet.isPending || emptyLedger}
           title={
             filtered

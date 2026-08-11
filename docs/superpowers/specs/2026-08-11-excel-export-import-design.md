@@ -78,19 +78,16 @@ memory. Both are refused with a message naming the limit.
 
 ## The screen
 
-**Export** and **Import** live in one component, `SpreadsheetActions`, used in two
-places rather than written twice:
+**Export** and **Import** sit beside the filters on the Transactions page, and nowhere
+else. That is the one screen about the records themselves; the dashboard is for reading
+figures, and controls for moving files belong with the ledger they act on.
 
-- **Transactions**, beside the filters, where Export sends whatever filters are in
-  force so the download matches the ledger on screen.
-- **Dashboard**, in the Recent activity header. There are no filters here, so Export
-  sends the whole ledger. It sits with the data it concerns rather than above the
-  balance, which would put a toolbar in front of the one figure the page exists to
-  show.
+Export sends whatever filters are in force, so the download matches the ledger on
+screen, and downloads immediately. Import opens a dialog to choose a file; the result
+appears in the same dialog — a count on success, a numbered list of problems on failure.
 
-Export downloads immediately. Import opens a dialog to choose a file; the result
-appears in the same dialog — a count on success, a numbered list of problems on
-failure.
+Both live in `SpreadsheetActions`, which owns the export request and the dialog's open
+state so the page itself stays about the ledger.
 
 ## Testing
 
