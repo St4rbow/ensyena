@@ -15,16 +15,16 @@ export interface ChartColors {
    never the only cue. */
 const CHART_COLORS: Record<'light' | 'dark', ChartColors> = {
   light: {
-    income: '#0E7C5E',
-    expense: '#2B5C9E',
-    axis: '#6b7076',
-    grid: 'rgba(23, 25, 28, 0.08)',
+    income: '#0F7B57',
+    expense: '#B26B00',
+    axis: '#5c6b69',
+    grid: 'rgba(20, 32, 31, 0.08)',
   },
   dark: {
-    income: '#2FA982',
-    expense: '#5E8FD4',
-    axis: '#9ba1a8',
-    grid: 'rgba(233, 234, 236, 0.08)',
+    income: '#33AC84',
+    expense: '#BE8535',
+    axis: '#93a5a1',
+    grid: 'rgba(232, 237, 235, 0.08)',
   },
 }
 
@@ -33,15 +33,15 @@ export function useChartColors(): ChartColors {
   return CHART_COLORS[dark ? 'dark' : 'light']
 }
 
-/* Slices of the spending donut, ordered largest first. This chart is entirely
-   money going out, so it stays neutral — graphite in monotone steps, strongest
-   for the largest share. Six distinguishable hues would spend the colour
-   channel on something the sort order already says. Every step clears 2:1
-   against its own surface, and the list beside the chart names each slice, so
-   identity never rests on colour. */
+/* Slices of the spending donut, ordered largest first. Everything here is money
+   going out, so the ramp takes the amber the expense line already uses, in
+   monotone steps with the deepest for the largest share. Six separate hues
+   would spend the colour channel on something the sort order already says.
+   Every step clears 2:1 against its own surface, and the list beside the chart
+   names each slice, so identity never rests on colour. */
 const SLICE_RAMP = {
-  light: ['#2B2F34', '#434950', '#5A6169', '#727A83', '#8A929B', '#A2AAB3'],
-  dark: ['#E4E6E9', '#C8CCD1', '#ADB2B8', '#91979F', '#767C85', '#5B616B'],
+  light: ['#8A5410', '#9C651C', '#AD7629', '#BC883F', '#C99A5C', '#D4AC7E'],
+  dark: ['#F2DCBB', '#DFC49E', '#C9A97F', '#B08E63', '#95744A', '#7A5B34'],
 } as const
 
 export function useSliceColors(): readonly string[] {
