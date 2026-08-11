@@ -93,7 +93,7 @@ export default function AppLayout() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 border-l-2 px-4 py-2.5 text-sm transition-colors ${
       isActive
-        ? 'border-primary bg-white/5 text-white'
+        ? 'border-primary bg-sidebar-active font-medium text-sidebar-text'
         : 'border-transparent text-sidebar-text/70 hover:text-sidebar-text'
     }`
 
@@ -115,7 +115,7 @@ export default function AppLayout() {
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-white/10 px-4 py-4">
+        <div className="border-t border-sidebar-line px-4 py-4">
           <p className="mb-2 truncate text-xs text-sidebar-text/70">{me?.name}</p>
           <button
             type="button"

@@ -11,23 +11,6 @@ export interface Slice {
   total: number
 }
 
-/** A colour belongs to the category, not to its position in this month's
- *  ranking — otherwise Shopping would change colour the month it slips from
- *  first to second, and recognising a category by its colour would be
- *  worthless. The name picks the slot; a clash inside one chart walks to the
- *  next free one so no two slices ever share a colour on screen. */
-export function assignSlots(names: string[], slotCount: number): number[] {
-  const taken = new Set<number>()
-  return names.map((name) => {
-    let hash = 0
-    for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) % 100_000
-    let slot = hash % slotCount
-    while (taken.has(slot) && taken.size < slotCount) slot = (slot + 1) % slotCount
-    taken.add(slot)
-    return slot
-  })
-}
-
 /** Past six slices the small ones crowd together and their colours stop being
  *  separable, so the tail is folded into one. The list below still names every
  *  category that made it up. */
@@ -58,15 +41,11 @@ export default function SpendingDonut({ items }: { items: CategoryTotal[] }) {
     )
   }
 
-  const folded = foldToSlices(items)
-  const slots = assignSlots(
-    folded.map((slice) => slice.name),
-    colors.length,
-  )
-  const slices = folded.map((slice, index) => ({
+  // Largest first, so the ring the reader sees is the validated order.
+  const slices = foldToSlices(items).map((slice, index) => ({
     ...slice,
     share: (slice.total / total) * 100,
-    color: colors[slots[index]],
+    color: colors[index] ?? colors[colors.length - 1],
   }))
 
   return (

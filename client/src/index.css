@@ -43,8 +43,10 @@
   --expense: #1a1a1e;
   --grid-line: rgb(26 26 30 / 0.08);
   --danger: #b3261e;
-  --sidebar: #241f2e;
-  --sidebar-text: #e4e2e8;
+  --sidebar: #ffffff;
+  --sidebar-text: #1a1a1e;
+  --sidebar-active: rgb(15 111 102 / 0.08);
+  --sidebar-line: rgb(26 26 30 / 0.1);
   --scrim: rgb(26 26 30 / 0.55);
 }
 
@@ -63,6 +65,8 @@
   --danger: #f2b8b5;
   --sidebar: #0c0b10;
   --sidebar-text: #e4e2e8;
+  --sidebar-active: rgb(236 236 239 / 0.07);
+  --sidebar-line: rgb(236 236 239 / 0.1);
   --scrim: rgb(0 0 0 / 0.7);
 }
 
@@ -80,6 +84,8 @@
   --color-danger: var(--danger);
   --color-sidebar: var(--sidebar);
   --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-line: var(--sidebar-line);
   --color-scrim: var(--scrim);
 }
 

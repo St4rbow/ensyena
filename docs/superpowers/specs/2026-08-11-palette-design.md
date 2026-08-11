@@ -22,7 +22,7 @@ every hue names a real thing.
 
 | Where | Colour |
 |---|---|
-| Chrome | Quiet — warm paper, ink text, an ink-plum rail |
+| Chrome | Quiet — warm paper, ink text, a white rail in light and near-black in dark |
 | Teal | The app's own colour: buttons, links, anything you can press |
 | Green | Money coming in |
 | Red | A mistake, or an action that cannot be undone |
@@ -43,36 +43,43 @@ of — and takes amber only in the charts, where a second series needs a second 
 | primary | `#0F6F66` | `#3FB5A8` |
 | income | `#15803D` | `#3BB273` |
 | danger | `#B3261E` | `#F2B8B5` |
-| sidebar | `#241F2E` | `#0C0B10` |
+| sidebar | `#FFFFFF` | `#0C0B10` |
 
 Worst text pairing 5.02:1, the rest to 17.4:1.
 
 ## The category palette
 
-Jewel tones rather than primaries: chroma held back and lightness kept even is the
-difference between rich and garish.
+Six hues, none of which belongs to the theme: teal is the app's own colour and green
+means money coming in, so neither appears among the categories and a slice can never be
+mistaken for a control or for income.
 
 | Slot | Hue | Light | Dark |
 |---|---|---|---|
-| 1 | teal | `#00897B` | `#26A899` |
-| 2 | amber | `#B45309` | `#CE7C22` |
-| 3 | indigo | `#4338CA` | `#7A73E0` |
-| 4 | rose | `#BE185D` | `#DE5C88` |
-| 5 | olive | `#4D7C0F` | `#7C9E33` |
+| 1 | amber | `#B45309` | `#CE7C22` |
+| 2 | blue | `#0369A1` | `#3E9BD4` |
+| 3 | rose | `#BE185D` | `#DE5C88` |
+| 4 | indigo | `#4338CA` | `#7A73E0` |
+| 5 | sienna | `#9A3412` | `#C4633A` |
 | 6 | violet | `#7E22CE` | `#A874D8` |
 
-**The order is not decorative — it is what passes.** Rose beside amber measured ΔE 14.4
-for normal vision, below the floor of 15, so indigo was moved between them. The first
-teal sat under the chroma floor and read as grey until it was saturated. Both sets then
-cleared every check in their own mode.
+**The order is the ring the reader sees**, since slices are drawn largest first. Every
+neighbouring pair in it — including the sixth closing back onto the first — clears the
+floors in both modes. The arrangement is not decorative: rose beside amber measures
+ΔE 14.4 for normal vision, rose beside sienna 12.4, and violet beside blue collapses to
+ΔE 0.8 under deuteranopia, where purple and blue are the same colour. Rose sits between
+the blues and the warm hues are held apart by them precisely to avoid those meetings.
 
-### Colour belongs to the category, not to its rank
+### Colour follows size, not the category name
 
-The slice colours were first assigned by sorted position, which meant Shopping would
-change colour the month it slipped from first to second — and recognising a category by
-its colour would have been worthless. The category name now picks the slot, and a clash
-inside one chart walks to the next free one so no two slices ever share a colour on
-screen.
+An earlier version keyed the colour to the category name so a category would keep its
+hue between months. Measuring that honestly meant testing *every* pair, since any two
+slots could then meet — and it failed: amber against sienna at ΔE 9.0, indigo against
+violet at 0.7 under protanopia. Beyond about three hues no ordering clears an all-pairs
+test, which the method itself documents.
+
+So the trade was made deliberately. One month is on screen at a time and every slice is
+named beside it with its share and amount, so legibility inside the ring is worth more
+than a category keeping the same hue between months.
 
 ### Elsewhere
 
