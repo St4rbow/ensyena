@@ -190,7 +190,6 @@ export default function TransactionModal({ editing, onClose }: TransactionModalP
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 className={inputClass}
-                placeholder="Team lunch"
               />
             </div>
           </div>
