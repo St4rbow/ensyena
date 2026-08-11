@@ -15,6 +15,14 @@ const inputClass =
   'w-full rounded-md border border-line bg-ground px-3 py-2 text-sm text-ink placeholder:text-soft'
 const labelClass = 'mb-1 block text-xs font-medium text-soft'
 
+/** `step` is not merely how far the arrows nudge the value: the browser accepts
+ *  only values sitting on the ladder it defines, counted from `min`. Rupiah are
+ *  whole units, dollars carry cents. */
+const AMOUNT_RULES = {
+  IDR: { min: '1', step: '1' },
+  USD: { min: '0.01', step: '0.01' },
+} as const
+
 export default function TransactionModal({ editing, onClose }: TransactionModalProps) {
   const { currency, toInput, toBase } = useMoney()
   const { data: categories = [] } = useCategories()
@@ -41,6 +49,7 @@ export default function TransactionModal({ editing, onClose }: TransactionModalP
     [categories, type],
   )
 
+  const amountRules = AMOUNT_RULES[currency]
   const pending = create.isPending || update.isPending
 
   const submit = (e: React.FormEvent) => {
@@ -124,8 +133,8 @@ export default function TransactionModal({ editing, onClose }: TransactionModalP
               id="tx-amount"
               type="number"
               inputMode="decimal"
-              min="0.01"
-              step={currency === 'USD' ? '0.01' : '1000'}
+              min={amountRules.min}
+              step={amountRules.step}
               required
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
