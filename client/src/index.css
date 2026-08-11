@@ -42,6 +42,10 @@
      text colour; it takes a hue of its own only in the charts. */
   --expense: #1a1a1e;
   --grid-line: rgb(26 26 30 / 0.08);
+  /* The savings-rate accent is the dark mode's teal in both modes, by request.
+     It sits at 2.44:1 on the light card, too light to identify the card on its
+     own — the card's own heading does that, and the rule only reinforces it. */
+  --savings: #3fb5a8;
   --danger: #b3261e;
   --sidebar: #ffffff;
   --sidebar-text: #1a1a1e;

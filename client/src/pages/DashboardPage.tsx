@@ -90,7 +90,7 @@ export default function DashboardPage() {
           change={rate === null || rateBefore === null ? null : rate - rateBefore}
           riseIsGood
           changeUnit="points"
-          accent="var(--primary)"
+          accent="var(--savings)"
           comparedWith={previous.label}
           pending={monthlyPending}
           className="sm:col-span-2 lg:col-span-1"
