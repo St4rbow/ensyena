@@ -70,7 +70,7 @@ export default function DashboardPage() {
           value={money(month.data?.income ?? 0)}
           change={percentChange(month.data?.income ?? 0, monthBefore.data?.income ?? 0)}
           riseIsGood
-          accent="var(--income)"
+          accent={chart.income}
           comparedWith={previous.label}
           pending={monthlyPending}
         />

@@ -3,26 +3,31 @@ import { useTheme } from '../hooks/useTheme'
 export interface ChartColors {
   income: string
   expense: string
+  net: string
   axis: string
   grid: string
 }
 
-/* Blue and orange out of the same six. Green against orange is the obvious
-   reading of the palette — green already means money in elsewhere — but it
-   measures ΔE 4.6 under deuteranopia, two lines a red-green colour-blind
-   reader cannot separate at all. Blue against orange measures 23.0, and both
-   are colours the owner chose. The legend names the series and expense stays
-   dashed, so nothing rests on hue alone either way. */
+/* Emerald in, bright red out, blue for what is left over — the owner's rule,
+   and the one most people already read without being told.
+
+   Green against red is also the hardest pair for a red-green colour-blind
+   reader, so the steps were chosen for the widest separation the hues allow:
+   ΔE 8.6 under protanopia in light, 6.4 under deuteranopia in dark, both above
+   the floor of 6 but not by much. That is why the three lines are drawn solid,
+   dashed and dotted: the pattern says which is which when the colour cannot. */
 const CHART_COLORS: Record<'light' | 'dark', ChartColors> = {
   light: {
-    income: '#2F75B5',
-    expense: '#ED7D31',
+    income: '#047857',
+    expense: '#DC2626',
+    net: '#2563EB',
     axis: '#6a6870',
     grid: 'rgba(26, 26, 30, 0.08)',
   },
   dark: {
-    income: '#5B9BD5',
-    expense: '#ED7D31',
+    income: '#1B9B71',
+    expense: '#DD5757',
+    net: '#4589DB',
     axis: '#9a9aa3',
     grid: 'rgba(236, 236, 239, 0.08)',
   },
