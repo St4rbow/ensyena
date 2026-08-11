@@ -15,10 +15,12 @@ async function ownedCategoryMatchesType(
   return null;
 }
 
-export const listTransactions: RequestHandler = async (req, res) => {
-  const q = res.locals.query as TransactionListQuery;
-
-  const filter: Record<string, unknown> = { userId: req.userId };
+/** Shared by the list and the export, so a download always matches the screen. */
+export function transactionFilter(
+  userId: string,
+  q: { type?: string; categoryId?: string; from?: Date; to?: Date }
+): Record<string, unknown> {
+  const filter: Record<string, unknown> = { userId };
   if (q.type) filter.type = q.type;
   if (q.categoryId) filter.categoryId = q.categoryId;
   if (q.from || q.to) {
@@ -27,6 +29,12 @@ export const listTransactions: RequestHandler = async (req, res) => {
       ...(q.to ? { $lte: q.to } : {}),
     };
   }
+  return filter;
+}
+
+export const listTransactions: RequestHandler = async (req, res) => {
+  const q = res.locals.query as TransactionListQuery;
+  const filter = transactionFilter(req.userId!, q);
 
   const [items, total] = await Promise.all([
     Transaction.find(filter)

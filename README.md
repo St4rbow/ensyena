@@ -11,6 +11,7 @@ Expense tracker & finance dashboard — MERN stack (MongoDB, Express, React, Nod
 - Currency switch that converts the figures on screen (IDR ⇄ USD) at a live rate, without touching the records
 - Profile page for your identity details — fill in, edit, or clear them
 - Change your password, or recover the account by email if you forget it
+- Export transactions to Excel, and import them back from a spreadsheet
 - Multi-user accounts with JWT authentication (httpOnly cookie)
 - Light & dark mode
 - Responsive UI with Tailwind CSS
@@ -78,6 +79,20 @@ optional field at once — your name, email, and all transactions stay.
 "Delete account" is the irreversible one. It asks for your password, states how many
 transactions and categories are about to go, and then removes the account together with
 every category and transaction on it. Nothing is kept.
+
+## Spreadsheets
+
+**Export** on the Transactions page downloads an `.xlsx` of whatever the filters are
+showing. Dates are dates and amounts are numbers, so the file is ready to sort and sum.
+
+**Import** reads a file with the same five columns — Date, Type, Category, Note,
+Amount (IDR). The whole file is checked before anything is written: if a row is wrong,
+nothing is saved and every problem is listed with its spreadsheet row number. Category
+names that do not exist yet are created. Import always adds new records; it never
+overwrites existing ones.
+
+Amounts are always in IDR, the currency the records are stored in, whichever currency
+the screen happens to be showing.
 
 ## Passwords
 

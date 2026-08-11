@@ -76,6 +76,14 @@ export const transactionCreateSchema = z.object({
 
 export const transactionUpdateSchema = transactionCreateSchema.partial();
 
+/** The export takes the list's filters, minus its paging. */
+export const transactionExportQuery = z.object({
+  type: z.enum(TX_TYPES).optional(),
+  categoryId: objectIdSchema.optional(),
+  from: z.coerce.date().optional(),
+  to: z.coerce.date().optional(),
+});
+
 export const transactionListQuery = z.object({
   type: z.enum(TX_TYPES).optional(),
   categoryId: objectIdSchema.optional(),
@@ -101,6 +109,7 @@ export const byCategoryQuery = statsBaseQuery.extend({
 });
 
 export type TransactionListQuery = z.infer<typeof transactionListQuery>;
+export type TransactionExportQuery = z.infer<typeof transactionExportQuery>;
 export type SummaryQuery = z.infer<typeof summaryQuery>;
 export type SeriesQuery = z.infer<typeof seriesQuery>;
 export type ByCategoryQuery = z.infer<typeof byCategoryQuery>;

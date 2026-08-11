@@ -2,10 +2,18 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import SectionCard from '../components/SectionCard'
 const TransactionModal = lazy(() => import('../components/TransactionModal'))
-import { PencilIcon, PlusIcon, TrashIcon } from '../components/icons'
+const ImportDialog = lazy(() => import('../components/ImportDialog'))
+import {
+  DownloadIcon,
+  PencilIcon,
+  PlusIcon,
+  TrashIcon,
+  UploadIcon,
+} from '../components/icons'
 import {
   useCategories,
   useDeleteTransaction,
+  useExportTransactions,
   useTransactions,
 } from '../hooks/useData'
 import { useMoney } from '../hooks/useMoney'
@@ -64,6 +72,8 @@ export default function TransactionsPage() {
 
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<Transaction | null>(null)
+  const [importOpen, setImportOpen] = useState(false)
+  const exportSheet = useExportTransactions()
 
   // Warm the modal chunk once the ledger has painted, so opening it is instant
   // without putting it on the page's critical path.
@@ -80,14 +90,14 @@ export default function TransactionsPage() {
     }
   }, [searchParams, setSearchParams])
 
-  const list = useTransactions({
+  const activeFilters = {
     type: type || undefined,
     categoryId: categoryId || undefined,
     from: from || undefined,
     to: to || undefined,
-    page,
-    limit: PAGE_SIZE,
-  })
+  }
+
+  const list = useTransactions({ ...activeFilters, page, limit: PAGE_SIZE })
 
   const items = list.data?.items ?? []
   const total = list.data?.total ?? 0
@@ -166,7 +176,38 @@ export default function TransactionsPage() {
             Clear filters
           </button>
         )}
+
+        <div className="ms-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => exportSheet.mutate(activeFilters)}
+            disabled={exportSheet.isPending || total === 0}
+            title={
+              hasFilters
+                ? 'Downloads the transactions these filters show'
+                : 'Downloads every transaction'
+            }
+            className="flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-sm text-soft transition-colors enabled:hover:text-ink disabled:opacity-40"
+          >
+            <DownloadIcon width={15} height={15} />
+            {exportSheet.isPending ? 'Preparing…' : 'Export'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setImportOpen(true)}
+            className="flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-sm text-soft transition-colors hover:text-ink"
+          >
+            <UploadIcon width={15} height={15} />
+            Import
+          </button>
+        </div>
       </div>
+
+      {exportSheet.isError && (
+        <p className="text-sm font-medium text-danger">
+          Could not build the file. Try again in a moment.
+        </p>
+      )}
 
       <SectionCard title={`Ledger · ${currency}`}>
         {list.isPending ? (
@@ -266,6 +307,12 @@ export default function TransactionsPage() {
       {modalOpen ? (
         <Suspense fallback={null}>
           <TransactionModal editing={editing} onClose={() => setModalOpen(false)} />
+        </Suspense>
+      ) : null}
+
+      {importOpen ? (
+        <Suspense fallback={null}>
+          <ImportDialog onClose={() => setImportOpen(false)} />
         </Suspense>
       ) : null}
     </div>

@@ -84,6 +84,22 @@ export function SignOutIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+export function DownloadIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base(props)}>
+      <path d="M12 3v12M7 11l5 5 5-5M4 21h16" />
+    </svg>
+  )
+}
+
+export function UploadIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base(props)}>
+      <path d="M12 16V4M7 9l5-5 5 5M4 21h16" />
+    </svg>
+  )
+}
+
 export function PencilIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base(props)}>

@@ -88,6 +88,38 @@ function invalidateData(queryClient: QueryClient) {
   void queryClient.invalidateQueries({ queryKey: ['stats'] })
 }
 
+export interface ImportResult {
+  imported: number
+  categoriesCreated: string[]
+}
+
+export interface RowProblem {
+  row: number
+  problem: string
+}
+
+/** The filters the ledger is showing, so the download matches the screen. */
+export function useExportTransactions() {
+  return useMutation({
+    mutationFn: (filters: Omit<TxFilters, 'page' | 'limit'>) =>
+      api.download(
+        `/transactions/export?${queryString({ ...filters })}`,
+        'ensyena-transactions.xlsx',
+      ),
+  })
+}
+
+export function useImportTransactions() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (file: File) => api.upload<ImportResult>('/transactions/import', file),
+    onSuccess: () => {
+      invalidateData(queryClient)
+      void queryClient.invalidateQueries({ queryKey: ['categories'] })
+    },
+  })
+}
+
 export function useCreateTransaction() {
   const queryClient = useQueryClient()
   return useMutation({

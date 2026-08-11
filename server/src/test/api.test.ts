@@ -4,6 +4,8 @@ import { app } from "../app.js";
 import { outbox } from "../lib/mailer.js";
 import { hashResetToken } from "../lib/auth.js";
 import { User } from "../models/user.model.js";
+import ExcelJS from "exceljs";
+import { HEADERS, SHEET_NAME } from "../lib/spreadsheet.js";
 
 const alice = request.agent(app);
 const bob = request.agent(app);
@@ -447,6 +449,198 @@ describe("transactions & stats", () => {
     const salary = categories.find((c) => c.name === "Salary")!;
     const res = await alice.delete(`/api/categories/${salary._id}`);
     expect(res.status).toBe(409);
+  });
+});
+
+describe("moving transactions through a spreadsheet", () => {
+  const trader = request.agent(app);
+  const email = "sheets@example.com";
+
+  const sheetFrom = async (rows: (string | number | Date)[][]) => {
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet(SHEET_NAME);
+    sheet.addRow([...HEADERS]);
+    for (const row of rows) sheet.addRow(row);
+    return Buffer.from(await workbook.xlsx.writeBuffer());
+  };
+
+  const readSheet = async (body: Buffer) => {
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(body as unknown as ArrayBuffer);
+    const sheet = workbook.getWorksheet(SHEET_NAME)!;
+    const rows: unknown[][] = [];
+    sheet.eachRow((row, n) => {
+      if (n === 1) return;
+      rows.push(HEADERS.map((_, i) => row.getCell(i + 1).value));
+    });
+    return { header: HEADERS.map((_, i) => sheet.getRow(1).getCell(i + 1).value), rows };
+  };
+
+  it("sets up an account with two transactions", async () => {
+    await trader
+      .post("/api/auth/register")
+      .send({ email, name: "Sheets", password: "password123" });
+
+    const categories = await categoriesOf(trader);
+    const salary = categories.find((c) => c.name === "Salary")!;
+    const food = categories.find((c) => c.name === "Food & drink")!;
+
+    await trader.post("/api/transactions").send({
+      type: "income",
+      amount: 9_000_000,
+      categoryId: salary._id,
+      note: "July payroll",
+      date: "2026-07-25",
+    });
+    await trader.post("/api/transactions").send({
+      type: "expense",
+      amount: 250_000,
+      categoryId: food._id,
+      date: "2026-08-02",
+    });
+  });
+
+  it("exports a workbook holding those rows, oldest first", async () => {
+    const res = await trader.get("/api/transactions/export").buffer().parse((r, cb) => {
+      const chunks: Buffer[] = [];
+      r.on("data", (c: Buffer) => chunks.push(c));
+      r.on("end", () => cb(null, Buffer.concat(chunks)));
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.headers["content-disposition"]).toContain("ensyena-transactions-");
+
+    const { header, rows } = await readSheet(res.body as Buffer);
+    expect(header).toEqual([...HEADERS]);
+    expect(rows).toHaveLength(2);
+    expect(rows[0][1]).toBe("income");
+    expect(rows[0][2]).toBe("Salary");
+    expect(rows[0][4]).toBe(9_000_000);
+    // A number, not text, so the file can be summed on arrival.
+    expect(typeof rows[1][4]).toBe("number");
+  });
+
+  it("honours the same filters as the list", async () => {
+    const res = await trader
+      .get("/api/transactions/export?type=expense")
+      .buffer()
+      .parse((r, cb) => {
+        const chunks: Buffer[] = [];
+        r.on("data", (c: Buffer) => chunks.push(c));
+        r.on("end", () => cb(null, Buffer.concat(chunks)));
+      });
+
+    const { rows } = await readSheet(res.body as Buffer);
+    expect(rows).toHaveLength(1);
+    expect(rows[0][2]).toBe("Food & drink");
+  });
+
+  it("writes nothing when a row is wrong, and says which row", async () => {
+    const before = await trader.get("/api/stats/summary");
+
+    const file = await sheetFrom([
+      [new Date("2026-08-03"), "expense", "Transport", "Taxi", 120_000],
+      [new Date("2026-08-04"), "spending", "Transport", "Bus", 15_000],
+      [new Date("2026-08-05"), "expense", "Transport", "Fuel", -50],
+    ]);
+
+    const res = await trader
+      .post("/api/transactions/import")
+      .attach("file", file, "transactions.xlsx");
+
+    expect(res.status).toBe(422);
+    expect(res.body.problems.map((p: { row: number }) => p.row)).toEqual([3, 4]);
+    expect(res.body.problems[0].problem).toContain("income or expense");
+    expect(res.body.problems[1].problem).toContain("greater than zero");
+
+    // Not even the sound first row was written.
+    const after = await trader.get("/api/stats/summary");
+    expect(after.body.transactions).toBe(before.body.transactions);
+  });
+
+  it("refuses a file whose header does not match", async () => {
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet(SHEET_NAME);
+    sheet.addRow(["When", "Kind", "Bucket", "Memo", "Total"]);
+    sheet.addRow([new Date("2026-08-03"), "expense", "Transport", "Taxi", 120_000]);
+    const file = Buffer.from(await workbook.xlsx.writeBuffer());
+
+    const res = await trader
+      .post("/api/transactions/import")
+      .attach("file", file, "wrong.xlsx");
+
+    expect(res.status).toBe(422);
+    expect(res.body.problems[0].problem).toContain("Date, Type, Category, Note, Amount (IDR)");
+  });
+
+  it("imports a sound file and creates the categories it mentions", async () => {
+    const file = await sheetFrom([
+      [new Date("2026-08-03"), "expense", "Transport", "Taxi", 120_000],
+      [new Date("2026-08-06"), "income", "Freelance", "Logo work", 2_500_000],
+    ]);
+
+    const res = await trader
+      .post("/api/transactions/import")
+      .attach("file", file, "transactions.xlsx");
+
+    expect(res.status).toBe(201);
+    expect(res.body.imported).toBe(2);
+    expect(res.body.categoriesCreated).toEqual(["Freelance"]);
+
+    const summary = await trader.get("/api/stats/summary");
+    expect(summary.body.transactions).toBe(4);
+    expect(summary.body.income).toBe(11_500_000);
+
+    const categories = await categoriesOf(trader);
+    const freelance = categories.find((c) => c.name === "Freelance");
+    expect(freelance?.type).toBe("income");
+  });
+
+  it("survives the round trip: export, re-import, same figures twice over", async () => {
+    const exported = await trader.get("/api/transactions/export").buffer().parse((r, cb) => {
+      const chunks: Buffer[] = [];
+      r.on("data", (c: Buffer) => chunks.push(c));
+      r.on("end", () => cb(null, Buffer.concat(chunks)));
+    });
+
+    const before = await trader.get("/api/stats/summary");
+    const res = await trader
+      .post("/api/transactions/import")
+      .attach("file", exported.body as Buffer, "round-trip.xlsx");
+
+    expect(res.status).toBe(201);
+    const after = await trader.get("/api/stats/summary");
+    expect(after.body.transactions).toBe(before.body.transactions * 2);
+    expect(after.body.income).toBe(before.body.income * 2);
+    expect(res.body.categoriesCreated).toEqual([]);
+  });
+
+  it("turns away anything that is not a spreadsheet", async () => {
+    const res = await trader
+      .post("/api/transactions/import")
+      .attach("file", Buffer.from("date,type,amount"), "transactions.csv");
+    expect(res.status).toBe(415);
+
+    const nothing = await trader.post("/api/transactions/import");
+    expect(nothing.status).toBe(400);
+  });
+
+  it("keeps one account's spreadsheet out of another's", async () => {
+    const stranger = request.agent(app);
+    await stranger
+      .post("/api/auth/register")
+      .send({ email: "stranger@example.com", name: "Stranger", password: "password123" });
+
+    const res = await stranger.get("/api/transactions/export").buffer().parse((r, cb) => {
+      const chunks: Buffer[] = [];
+      r.on("data", (c: Buffer) => chunks.push(c));
+      r.on("end", () => cb(null, Buffer.concat(chunks)));
+    });
+
+    const { rows } = await readSheet(res.body as Buffer);
+    expect(rows).toHaveLength(0);
+
+    expect((await request(app).get("/api/transactions/export")).status).toBe(401);
   });
 });
 
