@@ -11,10 +11,10 @@ export interface Slice {
   total: number
 }
 
-/** Past six slices the small ones crowd together and their colours stop being
- *  separable, so the tail is folded into one. The list below still names every
- *  category that made it up. */
-const MAX_SLICES = 6
+/** One slice per colour in the palette. Beyond that the tail folds into a
+ *  single slice, since a ring cannot hold more identities than it has hues.
+ *  The list below still names every category that made it up. */
+const MAX_SLICES = 8
 
 export function foldToSlices(items: CategoryTotal[]): Slice[] {
   const sorted = [...items].sort((a, b) => b.total - a.total)

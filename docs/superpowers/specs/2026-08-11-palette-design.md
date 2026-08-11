@@ -47,36 +47,32 @@ of — and takes amber only in the charts, where a second series needs a second 
 
 Worst text pairing 5.02:1, the rest to 17.4:1.
 
-## The chart palette
+## The donut palette
 
-The six hues are the owner's choice and are used exactly as given:
+Eight hues, the owner's choice, used exactly as given in both modes:
 
-`#1F4E79` `#2F75B5` `#5B9BD5` `#ED7D31` `#A5A5A5` `#70AD47`
-
-| Slot | Light | Dark |
-|---|---|---|
-| 1 | `#2F75B5` | `#2F75B5` |
-| 2 | `#A5A5A5` | `#A5A5A5` |
-| 3 | `#1F4E79` | `#3378B8` |
-| 4 | `#ED7D31` | `#ED7D31` |
-| 5 | `#5B9BD5` | `#5B9BD5` |
-| 6 | `#70AD47` | `#70AD47` |
+| Slot | Hex | | Slot | Hex |
+|---|---|---|---|---|
+| 1 | `#EE3251` crimson | | 5 | `#9FF945` lime |
+| 2 | `#32EECF` turquoise | | 6 | `#F10EB3` magenta |
+| 3 | `#EECF32` yellow | | 7 | `#E5EE86` pale yellow |
+| 4 | `#3251EE` blue | | 8 | `#9F45F9` purple |
 
 **The order is what was worked out, not the hues.** Slices are drawn largest first, so
-this sequence is the ring the reader sees. Three of the six are blues and a fourth is a
-neutral grey, which makes arrangement do real work: mid blue beside pale blue measures
-ΔE 12.2 for normal vision, and grey beside pale blue 12.0 — both under the floor of 15.
-Blues and non-blues therefore alternate and grey is held away from the pale blue. Every
-neighbouring pair now clears the floors in both modes, including the sixth closing back
-onto the first at ΔE 26.5.
+this sequence is the ring the reader sees, and two measured constraints shaped it.
+Purple beside blue collapses to ΔE 2.7 under protanopia, where they are one colour, so
+they sit at opposite ends. Three of the eight are yellow-greens — the yellow, the pale
+yellow and the lime — so they are spread rather than left in a run. Warm and cool
+alternate as a result, and every neighbouring pair clears the floors in both modes,
+including the eighth closing back onto the first at ΔE 29.3.
 
-Dark mode keeps all six except the darkest navy, which sits at 2.06:1 against a
-near-black card — effectively invisible. It is lightened along its own hue to `#3378B8`,
-which clears 3:1 and stays 20.3 clear of the grey.
+The ring now holds one slice per colour, so up to eight categories keep their own
+identity before the tail folds.
 
-Four of the light values fall below 3:1 on white. That is inherent to the palette and is
-covered the way the method prescribes: every slice is named, shared and totalled in the
-list beside the chart, so nothing depends on telling two colours apart.
+**This palette is built for a dark ground.** On the dark card the eight run 3:1 to
+14:1; on white, four of them sit near 1.3:1 and read as pale washes rather than
+colours. Nothing is lost by it: every slice is named, shared and totalled in the list
+beside the chart, so identity never rests on the fill.
 
 ### The line chart takes blue and orange
 

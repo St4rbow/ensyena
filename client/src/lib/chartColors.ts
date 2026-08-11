@@ -39,32 +39,47 @@ export function useChartColors(): ChartColors {
    chroma held back and lightness kept even is what separates rich from
    garish.
 
-   The six hues are the owner's choice and are used exactly as given. What was
-   worked out here is the order, because slices are drawn largest first and so
-   this sequence is the ring the reader actually sees.
+   The eight hues are the owner's choice and are used exactly as given, in both
+   modes. What was worked out here is the order, because slices are drawn
+   largest first and so this sequence is the ring the reader actually sees.
 
-   Three of the six are blues and a fourth is a neutral grey, which makes the
-   arrangement do real work: mid blue beside pale blue measures ΔE 12.2 for
-   normal vision and grey beside pale blue 12.0, both under the floor of 15.
-   Blues and non-blues therefore alternate, and grey is kept away from the pale
-   blue. Every neighbouring pair now clears the floors in both modes, including
-   the sixth closing back onto the first (green to mid blue, ΔE 26.5).
+   Two constraints shaped it, both measured. Purple beside blue collapses to
+   ΔE 2.7 under protanopia, where they are one colour, so they sit at opposite
+   ends. And three of the eight are yellow-greens — the yellow, the pale yellow
+   and the lime — so they are spread rather than left in a run. Warm and cool
+   alternate as a result, and every neighbouring pair clears the floors in both
+   modes, including the eighth closing back onto the first at ΔE 29.3.
 
-   Dark mode keeps all six except the darkest navy, which sits at 2.06:1 on a
-   near-black card — invisible. It is lightened along its own hue until it
-   clears 3:1.
-
-   Four of the light values fall under 3:1 on white. That is inherent to the
-   palette and is covered the way the method prescribes: every slice is named,
-   shared and totalled in the list beside the chart, so nothing depends on
-   telling two colours apart.
+   The palette is built for a dark ground: on the dark card these run 3:1 to
+   14:1, but four of them sit near 1.3:1 on white, where they read as pale
+   washes rather than colours. Nothing is lost by it, because every slice is
+   named, shared and totalled in the list beside the chart — identity never
+   rests on the fill.
 
    Colour follows size rather than the category name. One month is on screen at
    a time and every slice is labelled, so legibility inside the ring is worth
    more than a category keeping the same hue between months. */
 const SLICE_RAMP = {
-  light: ['#2F75B5', '#A5A5A5', '#1F4E79', '#ED7D31', '#5B9BD5', '#70AD47'],
-  dark: ['#2F75B5', '#A5A5A5', '#3378B8', '#ED7D31', '#5B9BD5', '#70AD47'],
+  light: [
+    '#EE3251',
+    '#32EECF',
+    '#EECF32',
+    '#3251EE',
+    '#9FF945',
+    '#F10EB3',
+    '#E5EE86',
+    '#9F45F9',
+  ],
+  dark: [
+    '#EE3251',
+    '#32EECF',
+    '#EECF32',
+    '#3251EE',
+    '#9FF945',
+    '#F10EB3',
+    '#E5EE86',
+    '#9F45F9',
+  ],
 } as const
 
 export function useSliceColors(): readonly string[] {
