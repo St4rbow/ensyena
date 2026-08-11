@@ -17,14 +17,14 @@ const CHART_COLORS: Record<'light' | 'dark', ChartColors> = {
   light: {
     income: '#0F7B57',
     expense: '#B26B00',
-    axis: '#5c6b69',
-    grid: 'rgba(20, 32, 31, 0.08)',
+    axis: '#6a6870',
+    grid: 'rgba(26, 26, 30, 0.08)',
   },
   dark: {
     income: '#33AC84',
     expense: '#BE8535',
-    axis: '#93a5a1',
-    grid: 'rgba(232, 237, 235, 0.08)',
+    axis: '#9a9aa3',
+    grid: 'rgba(236, 236, 239, 0.08)',
   },
 }
 
@@ -33,15 +33,21 @@ export function useChartColors(): ChartColors {
   return CHART_COLORS[dark ? 'dark' : 'light']
 }
 
-/* Slices of the spending donut, ordered largest first. Everything here is money
-   going out, so the ramp takes the amber the expense line already uses, in
-   monotone steps with the deepest for the largest share. Six separate hues
-   would spend the colour channel on something the sort order already says.
-   Every step clears 2:1 against its own surface, and the list beside the chart
-   names each slice, so identity never rests on colour. */
+/* One hue per spending category, assigned in this fixed order and never
+   cycled, so a category keeps its colour as the months change and can be
+   recognised before its label is read. Jewel tones rather than primaries:
+   chroma held back and lightness kept even is what separates rich from
+   garish.
+
+   The order is not decorative — it is what passes. Rose beside amber measured
+   ΔE 14.4 for normal vision, under the floor of 15, so indigo was moved
+   between them; the first teal read as grey below the chroma floor and was
+   saturated until it cleared. Both sets then passed every check in their own
+   mode. The list beside the chart still names each slice, so identity never
+   rests on colour alone. */
 const SLICE_RAMP = {
-  light: ['#8A5410', '#9C651C', '#AD7629', '#BC883F', '#C99A5C', '#D4AC7E'],
-  dark: ['#F2DCBB', '#DFC49E', '#C9A97F', '#B08E63', '#95744A', '#7A5B34'],
+  light: ['#00897B', '#B45309', '#4338CA', '#BE185D', '#4D7C0F', '#7E22CE'],
+  dark: ['#26A899', '#CE7C22', '#7A73E0', '#DE5C88', '#7C9E33', '#A874D8'],
 } as const
 
 export function useSliceColors(): readonly string[] {

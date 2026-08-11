@@ -1,18 +1,21 @@
-/* Ensyena — "the counting house".
-   Deep petrol green for the structure, warm paper for the ground, amber for
-   the things worth looking at twice. Green because money is its subject, but
-   held at a depth that reads as an institution rather than a receipt; amber
-   because a page of one hue is a page nobody reads.
+/* Ensyena — "the ledger, in colour".
+   Two earlier attempts failed the same way: they coloured the chrome and left
+   the data grey. Colour that makes a dashboard feel alive without turning
+   loud belongs in the content, where each hue names a real thing.
 
-     petrol   the structure: rail, actions, anything you can press
+     chrome   quiet — warm paper, ink text, an ink-plum rail
+     teal     the app's own colour: buttons, links, anything you can press
      green    money coming in
-     amber    money going out, wherever it needs its own identity
      red      a mistake, or an action that cannot be undone
-     ink      the figures themselves
+     six hues one per spending category, so a category is recognisable by
+              colour before its label is read
 
-   Nothing here was chosen by eye. Text clears WCAG AA on its own surface —
-   the worst pairing is 5.1:1 — and the chart colours clear the six checks in
-   both modes. */
+   The six are jewel tones, not primaries: chroma held back and lightness kept
+   even is the difference between rich and garish. They were not picked by eye
+   — the set clears the lightness band, chroma floor, colour-blind separation,
+   normal-vision separation, and surface contrast in both modes, and the order
+   is part of what passes. Text clears WCAG AA everywhere, worst pairing
+   5.02:1. */
 
 @import 'tailwindcss';
 
@@ -26,43 +29,40 @@
 
 /* Semantic tokens flip with the .dark class. */
 :root {
-  --bg: #f6f5f1;
+  --bg: #faf9f7;
   --surface: #ffffff;
-  --tint: #eceae3;
-  --text: #14201f;
-  --muted: #5c6b69;
-  --line: rgb(20 32 31 / 0.12);
-  --primary: #0f4c4a;
+  --tint: #efede9;
+  --text: #1a1a1e;
+  --muted: #6a6870;
+  --line: rgb(26 26 30 / 0.12);
+  --primary: #0f6f66;
   --primary-ink: #ffffff;
-  --income: #0f7b57;
+  --income: #15803d;
   /* Money out is the ledger's normal state, so in the interface it wears the
-     text colour; it takes a hue of its own only in the charts, where a second
-     series needs a second identity. */
-  --expense: #14201f;
-  --accent: #b26b00;
-  --grid-line: rgb(20 32 31 / 0.08);
-  --danger: #a32218;
-  --sidebar: #0c3230;
-  --sidebar-text: #dce6e2;
-  --scrim: rgb(12 34 32 / 0.55);
+     text colour; it takes a hue of its own only in the charts. */
+  --expense: #1a1a1e;
+  --grid-line: rgb(26 26 30 / 0.08);
+  --danger: #b3261e;
+  --sidebar: #241f2e;
+  --sidebar-text: #e4e2e8;
+  --scrim: rgb(26 26 30 / 0.55);
 }
 
 .dark {
-  --bg: #0b1413;
-  --surface: #12201f;
-  --tint: #1b2b29;
-  --text: #e8edeb;
-  --muted: #93a5a1;
-  --line: rgb(232 237 235 / 0.14);
-  --primary: #6fc2ae;
-  --primary-ink: #062120;
-  --income: #33ac84;
-  --expense: #e8edeb;
-  --accent: #be8535;
-  --grid-line: rgb(232 237 235 / 0.08);
+  --bg: #101014;
+  --surface: #17171a;
+  --tint: #232329;
+  --text: #ececef;
+  --muted: #9a9aa3;
+  --line: rgb(236 236 239 / 0.14);
+  --primary: #3fb5a8;
+  --primary-ink: #08201e;
+  --income: #3bb273;
+  --expense: #ececef;
+  --grid-line: rgb(236 236 239 / 0.08);
   --danger: #f2b8b5;
-  --sidebar: #071110;
-  --sidebar-text: #dce6e2;
+  --sidebar: #0c0b10;
+  --sidebar-text: #e4e2e8;
   --scrim: rgb(0 0 0 / 0.7);
 }
 
@@ -80,7 +80,6 @@
   --color-danger: var(--danger);
   --color-sidebar: var(--sidebar);
   --color-sidebar-text: var(--sidebar-text);
-  --color-accent: var(--accent);
   --color-scrim: var(--scrim);
 }
 

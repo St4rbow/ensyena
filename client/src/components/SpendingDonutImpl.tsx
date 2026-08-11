@@ -1,10 +1,11 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
-import { useSliceColors } from '../lib/chartColors'
 import { useMoney } from '../hooks/useMoney'
 import type { Slice } from './SpendingDonut'
 
+type PlottedSlice = Slice & { share: number; color: string }
+
 interface TooltipPayload {
-  payload?: Slice & { share: number }
+  payload?: PlottedSlice
 }
 
 function SliceTooltip({ active, payload }: { active?: boolean; payload?: TooltipPayload[] }) {
@@ -21,8 +22,7 @@ function SliceTooltip({ active, payload }: { active?: boolean; payload?: Tooltip
   )
 }
 
-export default function SpendingDonutImpl({ slices }: { slices: (Slice & { share: number })[] }) {
-  const colors = useSliceColors()
+export default function SpendingDonutImpl({ slices }: { slices: PlottedSlice[] }) {
 
   return (
     <div className="h-52 w-full @md:w-52 @md:shrink-0" role="img" aria-label="Spending by category">
@@ -42,8 +42,8 @@ export default function SpendingDonutImpl({ slices }: { slices: (Slice & { share
             strokeWidth={2}
             isAnimationActive={false}
           >
-            {slices.map((slice, index) => (
-              <Cell key={slice.name} fill={colors[index] ?? colors[colors.length - 1]} />
+            {slices.map((slice) => (
+              <Cell key={slice.name} fill={slice.color} />
             ))}
           </Pie>
           <Tooltip content={<SliceTooltip />} />

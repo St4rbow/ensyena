@@ -11,6 +11,23 @@ export interface Slice {
   total: number
 }
 
+/** A colour belongs to the category, not to its position in this month's
+ *  ranking — otherwise Shopping would change colour the month it slips from
+ *  first to second, and recognising a category by its colour would be
+ *  worthless. The name picks the slot; a clash inside one chart walks to the
+ *  next free one so no two slices ever share a colour on screen. */
+export function assignSlots(names: string[], slotCount: number): number[] {
+  const taken = new Set<number>()
+  return names.map((name) => {
+    let hash = 0
+    for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) % 100_000
+    let slot = hash % slotCount
+    while (taken.has(slot) && taken.size < slotCount) slot = (slot + 1) % slotCount
+    taken.add(slot)
+    return slot
+  })
+}
+
 /** Past six slices the small ones crowd together and their colours stop being
  *  separable, so the tail is folded into one. The list below still names every
  *  category that made it up. */
@@ -41,9 +58,15 @@ export default function SpendingDonut({ items }: { items: CategoryTotal[] }) {
     )
   }
 
-  const slices = foldToSlices(items).map((slice) => ({
+  const folded = foldToSlices(items)
+  const slots = assignSlots(
+    folded.map((slice) => slice.name),
+    colors.length,
+  )
+  const slices = folded.map((slice, index) => ({
     ...slice,
     share: (slice.total / total) * 100,
+    color: colors[slots[index]],
   }))
 
   return (
@@ -58,11 +81,11 @@ export default function SpendingDonut({ items }: { items: CategoryTotal[] }) {
       {/* Every slice is named and numbered here, so the chart never has to be
           read by colour alone. */}
       <ul className="min-w-0 flex-1 space-y-2">
-        {slices.map((slice, index) => (
+        {slices.map((slice) => (
           <li key={slice.name} className="flex items-baseline gap-2.5 text-sm">
             <span
               className="mt-1 size-2.5 shrink-0 rounded-sm"
-              style={{ background: colors[index] ?? colors[colors.length - 1] }}
+              style={{ background: slice.color }}
               aria-hidden
             />
             <span className="min-w-0 flex-1 truncate">{slice.name}</span>

@@ -5,6 +5,7 @@ import SpendingDonut from '../components/SpendingDonut'
 import { SeriesChart } from '../components/charts'
 import { useByCategory, useSeries, useSummary, useTransactions } from '../hooks/useData'
 import { useMoney } from '../hooks/useMoney'
+import { useChartColors } from '../lib/chartColors'
 import { BASE_CURRENCY } from '../lib/currency'
 import { formatDate } from '../lib/format'
 import { lastMonth, percentChange, savingsRate, thisMonth } from '../lib/period'
@@ -15,6 +16,7 @@ function Pulse({ className }: { className?: string }) {
 
 export default function DashboardPage() {
   const { currency, money, net, signed, note } = useMoney()
+  const chart = useChartColors()
 
   const current = thisMonth()
   const previous = lastMonth()
@@ -68,6 +70,7 @@ export default function DashboardPage() {
           value={money(month.data?.income ?? 0)}
           change={percentChange(month.data?.income ?? 0, monthBefore.data?.income ?? 0)}
           riseIsGood
+          accent="var(--income)"
           comparedWith={previous.label}
           pending={monthlyPending}
         />
@@ -76,6 +79,7 @@ export default function DashboardPage() {
           value={money(month.data?.expense ?? 0)}
           change={percentChange(month.data?.expense ?? 0, monthBefore.data?.expense ?? 0)}
           riseIsGood={false}
+          accent={chart.expense}
           comparedWith={previous.label}
           pending={monthlyPending}
         />
@@ -86,6 +90,7 @@ export default function DashboardPage() {
           change={rate === null || rateBefore === null ? null : rate - rateBefore}
           riseIsGood
           changeUnit="points"
+          accent="var(--primary)"
           comparedWith={previous.label}
           pending={monthlyPending}
           className="sm:col-span-2 lg:col-span-1"

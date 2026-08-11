@@ -10,6 +10,9 @@ interface StatCardProps {
   riseIsGood: boolean
   changeUnit?: 'percent' | 'points'
   comparedWith: string
+  /** The measure's own colour, carried as a rule down the card's edge so the
+   *  three cards are told apart before their labels are read. */
+  accent: string
   pending?: boolean
   className?: string
 }
@@ -23,6 +26,7 @@ export default function StatCard({
   riseIsGood,
   changeUnit = 'percent',
   comparedWith,
+  accent,
   pending,
   className,
 }: StatCardProps) {
@@ -33,7 +37,10 @@ export default function StatCard({
   const tone = flat ? 'text-soft' : rose === riseIsGood ? 'text-income' : 'text-expense'
 
   return (
-    <section className={`rounded-lg border border-line bg-card p-5 ${className ?? ''}`}>
+    <section
+      className={`rounded-lg border border-line border-l-3 bg-card p-5 ${className ?? ''}`}
+      style={{ borderLeftColor: accent }}
+    >
       <p className="font-display text-[0.7rem] font-semibold tracking-[0.18em] uppercase [font-stretch:118%] text-soft">
         {label}
       </p>
