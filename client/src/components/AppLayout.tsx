@@ -101,7 +101,9 @@ export default function AppLayout() {
     <div className="min-h-dvh md:grid md:grid-cols-[14rem_1fr]">
       {/* Desktop sidebar — its own full-height column, so page scrolling
           moves the content beside it and never the navigation. */}
-      <aside className="hidden bg-sidebar text-sidebar-text md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:self-start">
+      {/* The border carries the edge in dark mode, where the rail and the page
+          are both near-black and would otherwise merge. */}
+      <aside className="hidden border-r border-line bg-sidebar text-sidebar-text md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:self-start">
         <div className="px-4 py-6">
           <Wordmark />
         </div>
@@ -128,7 +130,7 @@ export default function AppLayout() {
 
       <div className="flex min-w-0 flex-col">
         {/* Mobile header */}
-        <header className="flex items-center justify-between bg-sidebar px-4 py-3 text-sidebar-text md:hidden">
+        <header className="flex items-center justify-between border-b border-line bg-sidebar px-4 py-3 text-sidebar-text md:hidden">
           <Wordmark />
           <button
             type="button"

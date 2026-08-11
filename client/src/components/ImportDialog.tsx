@@ -35,7 +35,7 @@ export default function ImportDialog({ onClose }: ImportDialogProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-navy/50 p-4"
+      className="fixed inset-0 z-50 grid place-items-center bg-scrim p-4"
       onClick={onClose}
     >
       <div

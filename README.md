@@ -14,7 +14,7 @@ Expense tracker & finance dashboard — MERN stack (MongoDB, Express, React, Nod
 - Change your password, or recover the account by email if you forget it
 - Export transactions to Excel, and import them back from a spreadsheet
 - Multi-user accounts with JWT authentication (httpOnly cookie)
-- Light & dark mode
+- Light & dark mode, in a neutral palette that spends colour only where it means something
 - Responsive UI with Tailwind CSS
 
 ## Prerequisites

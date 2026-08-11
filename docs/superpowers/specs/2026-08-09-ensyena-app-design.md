@@ -58,6 +58,10 @@ currency-agnostic: it stores and returns base-currency numbers and never convert
 
 ## Visual identity — "financial blueprint"
 
+> **Superseded 2026-08-11.** The palette in this section was replaced by the
+> neutral "instrument" scheme; see `2026-08-11-instrument-palette-design.md`.
+> The typography, layout, and signature element below still stand.
+
 The four brand colors read as architect's blueprint blues; the app is a precise
 technical drawing of the user's money.
 

@@ -1,57 +1,65 @@
-/* Ensyena — "financial blueprint" identity.
-   Every UI color derives from the four brand anchors:
-   #F9F7F7 paper · #DBE2EF mist · #3F72AF azure · #112D4E navy */
+/* Ensyena — "the instrument".
+   The chrome is neutral graphite and stone; colour is spent only where it
+   carries meaning, which is what separates a professional instrument from a
+   product brochure. One rule governs the whole palette:
+
+     green    money coming in — the exception worth noticing
+     navy     something you can act on
+     red      a mistake, or an action that cannot be undone
+     neutral  everything else, including money going out, which is what a
+              ledger is mostly made of
+
+   Every pairing was measured rather than judged: text clears WCAG AA on its
+   own surface, and the chart colours clear the six checks in both modes. */
 
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-paper: #f9f7f7;
-  --color-mist: #dbe2ef;
-  --color-azure: #3f72af;
-  --color-navy: #112d4e;
-
   --font-display: 'Archivo Variable', system-ui, sans-serif;
   --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --font-mono: 'Spline Sans Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
 }
 
-/* Semantic tokens flip with the .dark class; all values are tints/shades of the anchors. */
+/* Semantic tokens flip with the .dark class. */
 :root {
-  --bg: #f9f7f7;
+  --bg: #f5f5f4;
   --surface: #ffffff;
-  --tint: #dbe2ef;
-  --text: #112d4e;
-  --muted: #5d7290;
-  --line: rgb(17 45 78 / 0.12);
-  --primary: #3f72af;
-  --primary-ink: #f9f7f7;
-  --income: #3f72af;
-  --expense: #112d4e;
-  --grid-line: rgb(63 114 175 / 0.24);
-  /* The one hue outside the brand blues: reserved for mistakes and for actions
-     that cannot be undone, where a colour that reads as "stop" earns its place. */
+  --tint: #e9e9e7;
+  --text: #17191c;
+  --muted: #6b7076;
+  --line: rgb(23 25 28 / 0.12);
+  --primary: #1f3a5f;
+  --primary-ink: #ffffff;
+  --income: #0e7c5e;
+  /* Money out is the ledger's normal state, so it wears the text colour rather
+     than spending a hue on being ordinary. */
+  --expense: #17191c;
+  --grid-line: rgb(23 25 28 / 0.08);
   --danger: #b3261e;
-  --sidebar: #112d4e;
-  --sidebar-text: #dbe2ef;
+  --sidebar: #1a1d21;
+  --sidebar-text: #d7d9dc;
+  /* Dims the page behind a dialog without tinting it. */
+  --scrim: rgb(23 25 28 / 0.55);
 }
 
 .dark {
-  --bg: #0a1c33;
-  --surface: #112d4e;
-  --tint: #1a3a63;
-  --text: #f9f7f7;
-  --muted: #9fb4ce;
-  --line: rgb(219 226 239 / 0.14);
-  --primary: #7da7d9;
-  --primary-ink: #0a1c33;
-  --income: #7da7d9;
-  --expense: #dbe2ef;
-  --grid-line: rgb(219 226 239 / 0.14);
+  --bg: #0e1013;
+  --surface: #16191d;
+  --tint: #21262b;
+  --text: #e9eaec;
+  --muted: #9ba1a8;
+  --line: rgb(233 234 236 / 0.14);
+  --primary: #7fa6d8;
+  --primary-ink: #0e1013;
+  --income: #2fa982;
+  --expense: #e9eaec;
+  --grid-line: rgb(233 234 236 / 0.08);
   --danger: #f2b8b5;
-  --sidebar: #081627;
-  --sidebar-text: #dbe2ef;
+  --sidebar: #0a0c0e;
+  --sidebar-text: #d7d9dc;
+  --scrim: rgb(0 0 0 / 0.7);
 }
 
 @theme inline {
@@ -68,6 +76,7 @@
   --color-danger: var(--danger);
   --color-sidebar: var(--sidebar);
   --color-sidebar-text: var(--sidebar-text);
+  --color-scrim: var(--scrim);
 }
 
 @layer base {
