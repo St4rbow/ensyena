@@ -6,7 +6,8 @@ Expense tracker & finance dashboard — MERN stack (MongoDB, Express, React, Nod
 
 - Add, edit & delete income and expense transactions
 - Category-based tracking with per-user categories
-- Interactive finance dashboard with charts
+- Interactive finance dashboard: monthly income, expense and savings rate against last
+  month, a cash-flow chart, and a spending-by-category donut
 - Daily, weekly & monthly reports
 - Currency switch that converts the figures on screen (IDR ⇄ USD) at a live rate, without touching the records
 - Profile page for your identity details — fill in, edit, or clear them

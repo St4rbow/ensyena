@@ -51,10 +51,15 @@ export function useTransactions(filters: TxFilters) {
   })
 }
 
-export function useSummary() {
+export interface DateRange {
+  from: string
+  to: string
+}
+
+export function useSummary(range?: DateRange) {
   return useQuery({
-    queryKey: ['stats', 'summary'],
-    queryFn: () => api.get<Summary>('/stats/summary'),
+    queryKey: ['stats', 'summary', range ?? 'all-time'],
+    queryFn: () => api.get<Summary>(`/stats/summary?${queryString({ ...range })}`),
   })
 }
 
@@ -65,11 +70,13 @@ export function useSeries(granularity: Granularity) {
   })
 }
 
-export function useByCategory(type: TxType) {
+export function useByCategory(type: TxType, range?: DateRange) {
   return useQuery({
-    queryKey: ['stats', 'by-category', type],
+    queryKey: ['stats', 'by-category', type, range ?? 'all-time'],
     queryFn: () =>
-      api.get<{ items: CategoryTotal[] }>(`/stats/by-category?${queryString({ type })}`),
+      api.get<{ items: CategoryTotal[] }>(
+        `/stats/by-category?${queryString({ type, ...range })}`,
+      ),
     select: (data) => data.items,
   })
 }

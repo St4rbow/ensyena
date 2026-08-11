@@ -1,10 +1,13 @@
 import { Link } from 'react-router'
 import SectionCard from '../components/SectionCard'
-import { CategoryBars, SeriesChart } from '../components/charts'
+import StatCard from '../components/StatCard'
+import SpendingDonut from '../components/SpendingDonut'
+import { SeriesChart } from '../components/charts'
 import { useByCategory, useSeries, useSummary, useTransactions } from '../hooks/useData'
 import { useMoney } from '../hooks/useMoney'
 import { BASE_CURRENCY } from '../lib/currency'
 import { formatDate } from '../lib/format'
+import { lastMonth, percentChange, savingsRate, thisMonth } from '../lib/period'
 
 function Pulse({ className }: { className?: string }) {
   return <div className={`animate-pulse rounded bg-tint ${className ?? ''}`} />
@@ -12,10 +15,20 @@ function Pulse({ className }: { className?: string }) {
 
 export default function DashboardPage() {
   const { currency, money, net, signed, note } = useMoney()
+
+  const current = thisMonth()
+  const previous = lastMonth()
+
   const summary = useSummary()
+  const month = useSummary({ from: current.from, to: current.to })
+  const monthBefore = useSummary({ from: previous.from, to: previous.to })
   const series = useSeries('daily')
-  const byCategory = useByCategory('expense')
+  const spending = useByCategory('expense', { from: current.from, to: current.to })
   const recent = useTransactions({ page: 1, limit: 5 })
+
+  const rate = savingsRate(month.data?.income ?? 0, month.data?.expense ?? 0)
+  const rateBefore = savingsRate(monthBefore.data?.income ?? 0, monthBefore.data?.expense ?? 0)
+  const monthlyPending = month.isPending || monthBefore.isPending
 
   return (
     <div className="space-y-6">
@@ -48,6 +61,37 @@ export default function DashboardPage() {
         </div>
       </section>
 
+      {/* This calendar month, measured against the last one. */}
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <StatCard
+          label={`Income · ${current.label}`}
+          value={money(month.data?.income ?? 0)}
+          change={percentChange(month.data?.income ?? 0, monthBefore.data?.income ?? 0)}
+          riseIsGood
+          comparedWith={previous.label}
+          pending={monthlyPending}
+        />
+        <StatCard
+          label={`Expense · ${current.label}`}
+          value={money(month.data?.expense ?? 0)}
+          change={percentChange(month.data?.expense ?? 0, monthBefore.data?.expense ?? 0)}
+          riseIsGood={false}
+          comparedWith={previous.label}
+          pending={monthlyPending}
+        />
+        <StatCard
+          label={`Savings rate · ${current.label}`}
+          /* Undefined rather than zero when nothing came in that month. */
+          value={rate === null ? '—' : `${rate.toFixed(1)}%`}
+          change={rate === null || rateBefore === null ? null : rate - rateBefore}
+          riseIsGood
+          changeUnit="points"
+          comparedWith={previous.label}
+          pending={monthlyPending}
+          className="sm:col-span-2 lg:col-span-1"
+        />
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-5">
         <SectionCard title="Cash flow · last 30 days" className="lg:col-span-3">
           {series.isPending ? (
@@ -57,11 +101,11 @@ export default function DashboardPage() {
           )}
         </SectionCard>
 
-        <SectionCard title="Top expenses by category" className="lg:col-span-2">
-          {byCategory.isPending ? (
-            <Pulse className="h-40" />
+        <SectionCard title={`Spending by category · ${current.label}`} className="lg:col-span-2">
+          {spending.isPending ? (
+            <Pulse className="h-52" />
           ) : (
-            <CategoryBars items={byCategory.data ?? []} type="expense" />
+            <SpendingDonut items={spending.data ?? []} />
           )}
         </SectionCard>
       </div>
