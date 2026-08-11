@@ -47,39 +47,44 @@ of — and takes amber only in the charts, where a second series needs a second 
 
 Worst text pairing 5.02:1, the rest to 17.4:1.
 
-## The category palette
+## The chart palette
 
-Six hues, none of which belongs to the theme: teal is the app's own colour and green
-means money coming in, so neither appears among the categories and a slice can never be
-mistaken for a control or for income.
+The six hues are the owner's choice and are used exactly as given:
 
-| Slot | Hue | Light | Dark |
-|---|---|---|---|
-| 1 | amber | `#B45309` | `#CE7C22` |
-| 2 | blue | `#0369A1` | `#3E9BD4` |
-| 3 | rose | `#BE185D` | `#DE5C88` |
-| 4 | indigo | `#4338CA` | `#7A73E0` |
-| 5 | sienna | `#9A3412` | `#C4633A` |
-| 6 | violet | `#7E22CE` | `#A874D8` |
+`#1F4E79` `#2F75B5` `#5B9BD5` `#ED7D31` `#A5A5A5` `#70AD47`
 
-**The order is the ring the reader sees**, since slices are drawn largest first. Every
-neighbouring pair in it — including the sixth closing back onto the first — clears the
-floors in both modes. The arrangement is not decorative: rose beside amber measures
-ΔE 14.4 for normal vision, rose beside sienna 12.4, and violet beside blue collapses to
-ΔE 0.8 under deuteranopia, where purple and blue are the same colour. Rose sits between
-the blues and the warm hues are held apart by them precisely to avoid those meetings.
+| Slot | Light | Dark |
+|---|---|---|
+| 1 | `#2F75B5` | `#2F75B5` |
+| 2 | `#A5A5A5` | `#A5A5A5` |
+| 3 | `#1F4E79` | `#3378B8` |
+| 4 | `#ED7D31` | `#ED7D31` |
+| 5 | `#5B9BD5` | `#5B9BD5` |
+| 6 | `#70AD47` | `#70AD47` |
 
-### Colour follows size, not the category name
+**The order is what was worked out, not the hues.** Slices are drawn largest first, so
+this sequence is the ring the reader sees. Three of the six are blues and a fourth is a
+neutral grey, which makes arrangement do real work: mid blue beside pale blue measures
+ΔE 12.2 for normal vision, and grey beside pale blue 12.0 — both under the floor of 15.
+Blues and non-blues therefore alternate and grey is held away from the pale blue. Every
+neighbouring pair now clears the floors in both modes, including the sixth closing back
+onto the first at ΔE 26.5.
 
-An earlier version keyed the colour to the category name so a category would keep its
-hue between months. Measuring that honestly meant testing *every* pair, since any two
-slots could then meet — and it failed: amber against sienna at ΔE 9.0, indigo against
-violet at 0.7 under protanopia. Beyond about three hues no ordering clears an all-pairs
-test, which the method itself documents.
+Dark mode keeps all six except the darkest navy, which sits at 2.06:1 against a
+near-black card — effectively invisible. It is lightened along its own hue to `#3378B8`,
+which clears 3:1 and stays 20.3 clear of the grey.
 
-So the trade was made deliberately. One month is on screen at a time and every slice is
-named beside it with its share and amount, so legibility inside the ring is worth more
-than a category keeping the same hue between months.
+Four of the light values fall below 3:1 on white. That is inherent to the palette and is
+covered the way the method prescribes: every slice is named, shared and totalled in the
+list beside the chart, so nothing depends on telling two colours apart.
+
+### The line chart takes blue and orange
+
+Green against orange is the obvious reading — green means money in elsewhere in the app
+— but it measures **ΔE 4.6 under deuteranopia**, two lines a red-green colour-blind
+reader cannot separate at all. Blue against orange measures **23.0**, and both are
+colours from the same six. The legend names the series and expense stays dashed, so
+nothing rests on hue either way.
 
 ### Elsewhere
 
