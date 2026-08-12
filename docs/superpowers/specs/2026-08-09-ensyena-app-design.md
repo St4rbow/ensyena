@@ -275,7 +275,8 @@ reported `driver: smtp` with an empty console outbox, confirming mail took the S
 route rather than the console fallback.
 
 37 server API tests and 1 client routing test pass; both workspaces build clean.
-Screenshots: `docs/screenshots/`.
+Screenshots: `docs/screenshots/`, refreshed by `scripts/screenshots.mjs` against a
+running dev server.
 
 ## Out of scope
 

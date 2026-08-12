@@ -6,3 +6,6 @@ coverage/
 
 # Per-machine tool settings, not shared
 .claude/settings.local.json
+
+# Playwright MCP scratch output (session state, page dumps)
+.playwright-mcp/
