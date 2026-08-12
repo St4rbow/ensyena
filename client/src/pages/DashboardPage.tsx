@@ -38,7 +38,7 @@ export default function DashboardPage() {
       <section className="relative overflow-hidden rounded-lg border border-line bg-card">
         <div className="blueprint-grid absolute inset-0" aria-hidden />
         <div className="relative p-6 md:p-8">
-          <p className="font-display text-[0.7rem] font-semibold tracking-[0.18em] uppercase [font-stretch:118%] text-soft">
+          <p className="font-display text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-soft">
             Net balance · all time · {currency}
           </p>
           {summary.isPending ? (

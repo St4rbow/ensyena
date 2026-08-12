@@ -35,7 +35,7 @@ function Wordmark() {
     <span className="flex items-center gap-2.5">
       {/* Empty alt: the wordmark beside it already says the name. */}
       <img src={mark} alt="" width={28} height={28} className="size-7 shrink-0" />
-      <span className="font-display text-sm font-semibold tracking-[0.3em] uppercase [font-stretch:125%]">
+      <span className="font-display text-sm font-semibold tracking-[0.3em] uppercase">
         Ensyena
       </span>
     </span>
@@ -144,7 +144,7 @@ export default function AppLayout() {
 
         {/* Top bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-8">
-          <h1 className="border-l-2 border-primary pl-3 font-display text-sm font-semibold tracking-[0.18em] uppercase [font-stretch:118%]">
+          <h1 className="border-l-2 border-primary pl-3 font-display text-sm font-semibold tracking-[0.18em] uppercase">
             {title}
           </h1>
           <div className="flex items-center gap-2">

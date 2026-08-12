@@ -28,7 +28,7 @@ export function AuthShell({
         />
         <div className="w-full max-w-sm shrink-0">
           <div className="rounded-lg border border-line bg-card p-7">
-            <h1 className="mb-5 border-l-2 border-primary pl-2.5 font-display text-xs font-semibold tracking-[0.18em] uppercase [font-stretch:118%]">
+            <h1 className="mb-5 border-l-2 border-primary pl-2.5 font-display text-xs font-semibold tracking-[0.18em] uppercase">
               {heading}
             </h1>
             {children}

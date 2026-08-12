@@ -41,7 +41,7 @@ export default function StatCard({
       className={`rounded-lg border border-line border-l-3 bg-card p-5 ${className ?? ''}`}
       style={{ borderLeftColor: accent }}
     >
-      <p className="font-display text-[0.7rem] font-semibold tracking-[0.18em] uppercase [font-stretch:118%] text-soft">
+      <p className="font-display text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-soft">
         {label}
       </p>
 

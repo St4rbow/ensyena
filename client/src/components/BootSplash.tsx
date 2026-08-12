@@ -13,7 +13,7 @@ export default function BootSplash() {
       >
         {/* text-indent offsets the trailing letter-space so the glyphs, not the
             text box, sit on the centre line. */}
-        <p className="boot-name font-display text-4xl font-semibold tracking-[0.32em] uppercase [font-stretch:125%] [text-indent:0.32em] md:text-5xl">
+        <p className="boot-name font-display text-4xl font-semibold tracking-[0.32em] uppercase [text-indent:0.32em] md:text-5xl">
           Ensyena
         </p>
         <p className="boot-description mt-4 max-w-sm text-sm text-soft md:text-base">

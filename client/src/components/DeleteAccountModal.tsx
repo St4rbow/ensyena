@@ -48,7 +48,7 @@ export default function DeleteAccountModal({ onClose }: { onClose: () => void })
       >
         <h2
           id="delete-account-title"
-          className="mb-4 border-l-2 border-danger pl-2.5 font-display text-xs font-semibold tracking-[0.18em] uppercase [font-stretch:118%] text-danger"
+          className="mb-4 border-l-2 border-danger pl-2.5 font-display text-xs font-semibold tracking-[0.18em] uppercase text-danger"
         >
           Delete your account
         </h2>

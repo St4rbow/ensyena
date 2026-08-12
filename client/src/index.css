@@ -22,7 +22,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  /* Helvetica by request. It ships with no width axis, so the display type
+     carries its weight through tracking and caps alone — the expanded
+     [font-stretch] the old face was set in is gone with it. Where Helvetica
+     is absent (most Linux and Windows machines) Arial stands in at the same
+     metrics. */
+  --font-display: Helvetica, 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --font-mono: 'Spline Sans Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
 }

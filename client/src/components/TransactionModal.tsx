@@ -96,7 +96,7 @@ export default function TransactionModal({ editing, onClose }: TransactionModalP
       >
         <h2
           id="tx-modal-title"
-          className="mb-4 border-l-2 border-primary pl-2.5 font-display text-xs font-semibold tracking-[0.18em] uppercase [font-stretch:118%]"
+          className="mb-4 border-l-2 border-primary pl-2.5 font-display text-xs font-semibold tracking-[0.18em] uppercase"
         >
           {editing ? 'Edit transaction' : 'Add transaction'}
         </h2>

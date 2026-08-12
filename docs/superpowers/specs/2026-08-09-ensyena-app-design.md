@@ -80,7 +80,10 @@ are never distinguished by color alone — always paired with +/− signs and la
 
 ### Type
 
-- Display: Archivo Variable, expanded width, uppercase — page titles, section labels
+- Display: Helvetica (Arial where it is absent), uppercase — page titles, section
+  labels. It replaced Archivo Variable on 2026-08-12 at the owner's request; Helvetica
+  has no width axis, so the expanded setting went with it and the display type now
+  rests on tracking and caps alone
 - Body: Hanken Grotesk Variable
 - Numerals: Spline Sans Mono Variable, tabular — every amount, everywhere
 
@@ -141,7 +144,7 @@ browser tab or sidebar without it.
 ### Boot splash
 
 `BootSplash` covers the session check on first load and is purely typographic: the name
-sets in Archivo expanded caps, the description follows a beat later, then a hairline rule
+sets in wide-tracked caps, the description follows a beat later, then a hairline rule
 draws itself beneath — the same gesture as a measurement on a technical drawing. A
 `text-indent` equal to the tracking cancels the trailing letter-space, so the glyphs
 rather than the text box sit on the centre line.
@@ -173,7 +176,7 @@ texture appears nowhere else.
 Navy sidebar on desktop (Dashboard / Transactions / Reports / Profile), bottom nav on
 mobile. The sidebar is its own full-height column (`sticky top-0 h-dvh self-start`), so
 scrolling moves the content beside it and never the navigation.
-Top bar: page title (Archivo expanded caps), global currency switch (IDR | USD),
+Top bar: page title (wide-tracked caps), global currency switch (IDR | USD),
 theme toggle, "Add transaction" button. Auth pages are a single centered card on the
 plain ground.
 
